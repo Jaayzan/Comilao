@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comilão - Fast Food Online</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">🍔 Comilão</div>
+            <div class="header-right">
+                <span class="location">📍 Shopping Center</span>
+                <button class="cart-btn" id="cartBtn">
+                    🛒 Carrinho
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+        <!-- Home Page -->
+        <section id="homePage" class="page active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Bem-vindo ao Comilão! 🍟</h1>
+                    <p>Os melhores lanches do shopping center</p>
+                    <p class="hero-subtitle">Rápido, delicioso e irresistível!</p>
+                    <button class="btn-primary btn-large" onclick="navigateTo('menu')">
+                        Fazer Pedido
+                    </button>
+                </div>
+                <div class="hero-image">
+                    <div class="emoji-large">🍔</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Page -->
+        <section id="menuPage" class="page">
+            <div class="menu-container">
+                <div class="menu-header">
+                    <h2>Nosso Menu</h2>
+                    <div class="menu-tabs">
+                        <button class="tab-btn active" data-category="sanduiches">🍔 Sanduíches</button>
+                        <button class="tab-btn" data-category="acompanhamentos">🍟 Acompanhamentos</button>
+                        <button class="tab-btn" data-category="bebidas">🥤 Bebidas</button>
+                        <button class="tab-btn" data-category="combos">🎁 Combos</button>
+                    </div>
+                </div>
+
+                <div class="menu-items" id="menuItems">
+                    <!-- Items serão carregados aqui via JS -->
+                </div>
+
+                <div class="menu-actions">
+                    <button class="btn-secondary" onclick="navigateTo('home')">Voltar</button>
+                    <button class="btn-primary" onclick="navigateTo('cart')" id="viewCartBtn" style="display: none;">
+                        Ver Carrinho (0 itens)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cart Page -->
+        <section id="cartPage" class="page">
+            <div class="cart-container">
+                <h2>Carrinho de Compras</h2>
+                <div class="cart-items" id="cartItems">
+                    <!-- Items do carrinho serão carregados aqui -->
+                </div>
+                <div class="cart-summary" id="cartSummary" style="display: none;">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">R$ 0,00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Taxa de entrega:</span>
+                        <span>R$ 5,00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="total">R$ 5,00</span>
+                    </div>
+                </div>
+                <div class="empty-cart" id="emptyCart">
+                    <p>Seu carrinho está vazio 😢</p>
+                    <p>Volte ao menu e escolha seus itens favoritos!</p>
+                </div>
+                <div class="cart-actions">
+                    <button class="btn-secondary" onclick="navigateTo('menu')">Voltar ao Menu</button>
+                    <button class="btn-primary" id="checkoutBtn" onclick="navigateTo('checkout')" style="display: none;">
+                        Finalizar Pedido
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checkout Page -->
+        <section id="checkoutPage" class="page">
+            <div class="checkout-container">
+                <h2>Finalizar Pedido</h2>
+                
+                <div class="checkout-order-review">
+                    <h3>Resumo do Pedido</h3>
+                    <div class="order-items" id="orderItems"></div>
+                    <div class="order-total">
+                        <strong>Total: <span id="checkoutTotal">R$ 0,00</span></strong>
+                    </div>
+                </div>
+
+                <div class="checkout-form">
+                    <h3>Dados de Entrega</h3>
+                    <form id="deliveryForm">
+                        <div class="form-group">
+                            <label for="customerName">Nome Completo *</label>
+                            <input type="text" id="customerName" required placeholder="João Silva">
+                        </div>
+                        <div class="form-group">
+                            <label for="customerPhone">Telefone *</label>
+                            <input type="tel" id="customerPhone" required placeholder="(11) 9999-9999">
+                        </div>
+                        <div class="form-group">
+                            <label for="customerEmail">Email *</label>
+                            <input type="email" id="customerEmail" required placeholder="joao@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="customerAddress">Endereço *</label>
+                            <input type="text" id="customerAddress" required placeholder="Rua exemplo, 123">
+                        </div>
+
+                        <h3 style="margin-top: 2rem;">Forma de Pagamento</h3>
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="credito" checked>
+                                <span>💳 Cartão de Crédito</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="debito">
+                                <span>🏧 Cartão de Débito</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="dinheiro">
+                                <span>💵 Dinheiro na Entrega</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="pix">
+                                <span>📱 PIX</span>
+                            </label>
+                        </div>
+
+                        <div class="checkout-actions">
+                            <button type="button" class="btn-secondary" onclick="navigateTo('cart')">Voltar</button>
+                            <button type="submit" class="btn-primary">Confirmar Pedido</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Page -->
+        <section id="successPage" class="page">
+            <div class="success-container">
+                <div class="success-icon">✅</div>
+                <h2>Pedido Confirmado!</h2>
+                <p class="success-number">Número do pedido: <strong id="orderNumber">#12345</strong></p>
+                <p class="success-message">
+                    Seu pedido foi confirmado com sucesso!<br>
+                    Tempo estimado de entrega: <strong>30-40 minutos</strong>
+                </p>
+                <div class="success-details" id="successDetails"></div>
+                <button class="btn-primary btn-large" onclick="navigateTo('home')">
+                    Voltar ao Início
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div class="modal-body">
+                <div class="product-image" id="productImage">🍔</div>
+                <div class="product-info">
+                    <h3 id="productName">Hambúrguer</h3>
+                    <p id="productDescription">Descrição do produto</p>
+                    <div class="product-price">
+                        <span id="productPrice">R$ 0,00</span>
+                    </div>
+
+                    <div class="customization" id="customization">
+                        <h4>Personalize seu pedido</h4>
+                        <div id="customizationOptions"></div>
+                    </div>
+
+                    <div class="quantity-control">
+                        <label>Quantidade:</label>
+                        <div class="quantity-buttons">
+                            <button onclick="decreaseQuantity()">−</button>
+                            <input type="number" id="quantityInput" value="1" min="1">
+                            <button onclick="increaseQuantity()">+</button>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary btn-large" onclick="addToCart()">
+                        Adicionar ao Carrinho
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation (Bottom) -->
+    <nav class="mobile-nav">
+        <button class="nav-btn active" data-page="home" onclick="navigateTo('home')">
+            🏠 Home
+        </button>
+        <button class="nav-btn" data-page="menu" onclick="navigateTo('menu')">
+            🍽️ Menu
+        </button>
+        <button class="nav-btn" data-page="cart" onclick="navigateTo('cart')">
+            🛒 Carrinho
+        </button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
